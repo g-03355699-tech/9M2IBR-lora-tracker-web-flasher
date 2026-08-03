@@ -1,3 +1,5 @@
+![9M2IBR LoRa APRS Tracker](images/9m2ibr_screen.jpeg)
+
 # 9M2IBR LoRa APRS Tracker — Web Flasher
 
 Browser-based firmware installer for the **9M2IBR LoRa APRS Tracker** (a personal fork of the CA2RXU LoRa APRS Tracker). Flash a board straight from Chrome or Edge over USB — no PlatformIO, no IDE, no drivers beyond the standard ESP32 USB-serial driver.
