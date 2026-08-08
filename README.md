@@ -6,6 +6,8 @@ Browser-based firmware installer for the **9M2IBR LoRa APRS Tracker** (a persona
 
 **Flash here:** https://g-03355699-tech.github.io/9M2IBR-lora-tracker-web-flasher/installer.html
 
+**User manual (PDF, Bahasa Malaysia + English):** https://g-03355699-tech.github.io/9M2IBR-lora-tracker-web-flasher/9M2IBR_LoRa_APRS_Tracker_User_Manual.pdf
+
 ## How to use
 
 1. Open the link above in **Google Chrome** or **Microsoft Edge** (this needs the [Web Serial API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API) — other browsers aren't supported).
@@ -17,7 +19,7 @@ Browser-based firmware installer for the **9M2IBR LoRa APRS Tracker** (a persona
 
 This site is powered by [ESP Web Tools](https://esphome.github.io/esp-web-tools/) and generated/published automatically by CI in the firmware repo — nothing here is meant to be hand-edited:
 
-- `installer.html`, `index.html` — synced from the firmware repo's `webflasher/` folder on every release.
+- `installer.html`, `index.html`, `9M2IBR_LoRa_APRS_Tracker_User_Manual.pdf` — synced from the firmware repo's `webflasher/` folder on every release.
 - `bins/<version>/<board>/web_factory.bin`, `manifests/<version>/<board>/factory.json`, `versions.json` — generated fresh from each GitHub Release build; accumulate across versions.
 
 ## Source
