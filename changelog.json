@@ -1,5 +1,10 @@
 [
     {
+        "version": "v2.03",
+        "date": "09 Aug 2026",
+        "changelog": "New dash mode screen: Travel Data - single-press the physical button while the dash mode speedometer view is showing to switch to a second screen with trip stats: current speed as the header, battery voltage/satellite count/HDOP, total distance, total trip time and accumulated stop time, and max/average speed. Single-press again to return to the speedometer view; a fresh quadruple-click always resets back to the speedometer view, and quadruple-click from either screen exits dash mode entirely."
+    },
+    {
         "version": "v2.02",
         "date": "09 Aug 2026",
         "changelog": "Fixed NTP time sync being immediately clobbered by GPS every loop - the on-screen time-source indicator (G/N) kept showing G even after WiFi connected and NTP synced successfully. GPS_Utils::setDateFromData() applied GPS time whenever TinyGPS++ reported the time field as valid/updated, which happens on any checksum-valid NMEA sentence regardless of whether the receiver actually has a satellite fix - so indoor/no-fix GPS chatter re-applied a GPS timestamp and reset the indicator to G on every single loop() iteration, right after NTP had just set it to N. GPS time is now only applied when gps.location.isValid(), i.e. an actual fix.\n\nNew beacon comment fields: HDOP and StopTime - added two more toggleable fields (web UI's Beacon Comment Fields / Simplified Beacon Comment) alongside the existing Batt/Sats/Dist/MaxSpd/Time/AvgSpd set. HDOP: shows the current GPS fix's dilution of precision; StopTime: shows the total accumulated time the tracker's speed has stayed at or below 2km/h during the trip (not reset when moving again, unlike a simple \"currently stopped\" timer). Both default off so existing beacon comment output is unchanged unless explicitly enabled."
