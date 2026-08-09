@@ -1,5 +1,10 @@
 [
     {
+        "version": "v2.02",
+        "date": "09 Aug 2026",
+        "changelog": "Fixed NTP time sync being immediately clobbered by GPS every loop - the on-screen time-source indicator (G/N) kept showing G even after WiFi connected and NTP synced successfully. GPS_Utils::setDateFromData() applied GPS time whenever TinyGPS++ reported the time field as valid/updated, which happens on any checksum-valid NMEA sentence regardless of whether the receiver actually has a satellite fix - so indoor/no-fix GPS chatter re-applied a GPS timestamp and reset the indicator to G on every single loop() iteration, right after NTP had just set it to N. GPS time is now only applied when gps.location.isValid(), i.e. an actual fix.\n\nNew beacon comment fields: HDOP and StopTime - added two more toggleable fields (web UI's Beacon Comment Fields / Simplified Beacon Comment) alongside the existing Batt/Sats/Dist/MaxSpd/Time/AvgSpd set. HDOP: shows the current GPS fix's dilution of precision; StopTime: shows the total accumulated time the tracker's speed has stayed at or below 2km/h during the trip (not reset when moving again, unlike a simple \"currently stopped\" timer). Both default off so existing beacon comment output is unchanged unless explicitly enabled."
+    },
+    {
         "version": "v2.01",
         "date": "07 Aug 2026",
         "changelog": "New dash mode - quadruple-click the physical button to toggle a glanceable dashboard view on the default screen: rows 3-5 swap to a big speed readout (whole km/h in a large numbers-only font, decimal tail and \"kmh\" unit alongside), with altitude (mountain icon) and satellite count (satellite icon) right-justified against their own icons on the right. Everything else on the default screen (callsign, date/time, battery row) is untouched, and every other menu/screen is unaffected - the toggle only changes rendering while on the default screen."
