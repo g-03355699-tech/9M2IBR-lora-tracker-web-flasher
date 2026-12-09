@@ -1,5 +1,10 @@
 [
     {
+        "version": "v2.06",
+        "date": "09 Dec 2026",
+        "changelog": "- **Fixed the OLED getting garbled / hard to read after sending a message from the web UI** - the web server's send handler ran in the AsyncWebServer (async_tcp) task and drew the \"MSG Tx\" screen, transmitted over LoRa and sent to APRS-IS directly from there, while `loop()` was redrawing the same display over the same I2C bus with no locking. The two tasks' draws interleaved, corrupting the frame buffer and the I2C stream to the OLED. The web handler now only validates and queues the message; `loop()` sends it, updates the screen and logs it, so the display, radio and APRS-IS client are only ever touched from one task.\n- **Web message send screen fits the display** - the label row (e.g. `Web(RF+IS) To 9M2IBR-10`) was longer than the OLED's 21-character width and ran off the edge; shortened to e.g. `Web RF+IS>9M2IBR-10` (`RF!` when the radio transmit fails), and shown for 2s like the CARDKB send screen.\n- **Web message history now records an RF failure even when APRS-IS succeeded** (`TX-RF-FAILED+IS`; it used to be logged as plain `TX-RF+IS`).\n- Sending a message from the web UI while the tracker is in WEB-CONF (AP) setup mode now returns an error instead of trying to transmit with the radio not yet initialised."
+    },
+    {
         "version": "v2.05",
         "date": "04 Dec 2026",
         "changelog": "- **APRS Thursday (HOTG) check-in now always goes through ANSRVR** - both the canned check-in and the CARDKB-composed custom check-in used to send to `APRSPH` with a bare `HOTG` prefix from one menu entry and to `ANSRVR` with `CQ HOTG` from the other; both entries now send `CQ HOTG ...` to `ANSRVR`, matching the subscribe/unsubscribe (`U HOTG` / `K HOTG`) commands that already went there."
